@@ -1,186 +1,893 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LUWEL Recruitment Landing Page</title>
+  <title>LUWEL（ルーウェル）｜チャットレディ募集</title>
+  <meta name="description" content="身バレが不安な方でも安心。完全個室・防音・女性スタッフのサポートで、あなたのペースで始められるチャットレディ。まずはLINEで匿名相談。" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50:  "#f3fbf7",
+              100: "#dbf3e6",
+              200: "#b6e7cd",
+              300: "#85d6ae",
+              400: "#4fbd86",
+              500: "#2ea36c",
+              600: "#208556",
+              700: "#1a6a45",
+              800: "#15553a",
+              900: "#114632",
+            }
+          },
+          boxShadow: {
+            soft: "0 10px 30px rgba(16, 24, 40, 0.08)"
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    .glass { backdrop-filter: blur(8px); background: rgba(255,255,255,0.7); }
+    .glass { backdrop-filter: blur(10px); background: rgba(255,255,255,.75); }
+    .fade-in { animation: fadeIn .6s ease both; }
+    @keyframes fadeIn { from {opacity:0; transform:translateY(8px)} to {opacity:1; transform:translateY(0)} }
   </style>
+
+  <!--
+  =========================
+  差し替え定数（ここだけ触れば運用しやすい）
+  SHOP_NAME: LUWEL（ルーウェル）
+  LINE_URL: https://lin.ee/zLJ1nvR
+  PHONE: 070-2435-8697
+  HOURS: 9:00〜23:00（年中無休）
+  KPI:
+    - 日給目安: 15,000円〜（条件により変動）
+    - 月収例: 6万 / 30万 / 80万（稼働により変動）
+  CAMPAIGN:
+    - 体験サポート: 9,000円
+    - 3時間体験: 最大26,000円（※条件・期間は運用で調整）
+  AREA_LIST: 下の JS 配列を編集（表示/非表示/URL変更）
+  BLOG_URL: #（後で差し替え）
+  =========================
+  -->
 </head>
-<body class="bg-slate-50 text-slate-900">
+
+<body class="bg-slate-50 text-slate-900 antialiased">
+  <!-- Top announcement (optional) -->
+  <div class="bg-brand-900 text-white">
+    <div class="mx-auto max-w-6xl px-4 py-2 text-xs sm:text-sm flex items-center justify-between">
+      <div class="opacity-95">身バレが不安でも安心。まずは匿名で相談OK。</div>
+      <a class="underline decoration-white/60 hover:decoration-white" href="#apply">30秒で相談へ</a>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-40 border-b border-slate-200/70 bg-white/80 backdrop-blur">
+    <div class="mx-auto max-w-6xl px-4 py-3 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-3">
+        <div class="h-9 w-9 rounded-xl bg-gradient-to-br from-brand-700 to-brand-400 shadow-soft"></div>
+        <div class="leading-tight">
+          <div class="font-semibold tracking-tight">LUWEL</div>
+          <div class="text-xs text-slate-500">チャットレディ募集</div>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm text-slate-600">
+        <a href="#about" class="hover:text-slate-900">お仕事内容</a>
+        <a href="#privacy" class="hover:text-slate-900">身バレ対策</a>
+        <a href="#earn" class="hover:text-slate-900">報酬</a>
+        <a href="#faq" class="hover:text-slate-900">Q&A</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <a href="https://lin.ee/zLJ1nvR" target="_blank" rel="noopener"
+          class="inline-flex items-center justify-center rounded-xl bg-brand-700 px-4 py-2 text-sm font-semibold text-white shadow-soft hover:bg-brand-800">
+          LINEで匿名相談
+        </a>
+        <a href="#apply"
+          class="hidden sm:inline-flex items-center justify-center rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+          30秒で応募
+        </a>
+      </div>
+    </div>
+  </header>
+
   <!-- Hero -->
-  <section class="relative overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-blue-100 via-indigo-50 to-white"></div>
-    <div class="relative max-w-6xl mx-auto px-6 py-16 lg:py-24">
-      <div class="grid lg:grid-cols-2 gap-10 items-center">
-        <div>
-          <p class="inline-flex items-center px-3 py-1 rounded-full text-sm bg-indigo-100 text-indigo-700 font-medium">LUWEL Recruitment 2024</p>
-          <h1 class="mt-4 text-4xl lg:text-5xl font-extrabold leading-tight">Join LUWEL — build, learn, lead.</h1>
-          <p class="mt-4 text-lg text-slate-700">Be part of a multidisciplinary community of innovators, designers, and engineers. Grow with mentorship, real projects, and a culture of collaboration.</p>
-          <div class="mt-6 flex flex-wrap gap-3">
-            <a href="#apply" class="px-6 py-3 rounded-xl bg-indigo-600 text-white font-semibold hover:bg-indigo-700">Apply Now</a>
-            <a href="#roles" class="px-6 py-3 rounded-xl border border-indigo-200 text-indigo-700 font-semibold hover:bg-indigo-50">View Roles</a>
+  <main id="top">
+    <section class="relative overflow-hidden">
+      <div class="absolute inset-0 bg-gradient-to-b from-brand-50 via-white to-slate-50"></div>
+      <div class="absolute -top-24 right-[-120px] h-[360px] w-[360px] rounded-full bg-brand-200/40 blur-3xl"></div>
+      <div class="absolute -bottom-24 left-[-120px] h-[360px] w-[360px] rounded-full bg-brand-300/30 blur-3xl"></div>
+
+      <div class="relative mx-auto max-w-6xl px-4 py-12 sm:py-16">
+        <div class="grid lg:grid-cols-2 gap-10 items-center">
+          <div class="fade-in">
+            <div class="inline-flex items-center gap-2 rounded-full bg-white/70 px-4 py-2 text-xs sm:text-sm text-slate-700 border border-slate-200/70 glass">
+              <span class="inline-block h-2 w-2 rounded-full bg-brand-600"></span>
+              未経験OK / 完全個室 / 女性スタッフサポート
+            </div>
+
+            <h1 class="mt-5 text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+              身バレが不安な方へ。<br class="hidden sm:block" />
+              <span class="text-brand-800">清潔な完全個室</span>で、あなたのペースで働けます。
+            </h1>
+
+            <p class="mt-5 text-base sm:text-lg text-slate-600 leading-relaxed">
+              オンラインで“お話を楽しむだけ”の在宅/通勤ワーク。会わないから安心。
+              まずは匿名で相談しませんか？
+            </p>
+
+            <div class="mt-7 flex flex-col sm:flex-row gap-3">
+              <a href="https://lin.ee/zLJ1nvR" target="_blank" rel="noopener"
+                class="inline-flex items-center justify-center rounded-2xl bg-brand-700 px-6 py-4 text-base font-semibold text-white shadow-soft hover:bg-brand-800">
+                LINEで匿名相談する（最短）
+              </a>
+              <a href="#apply"
+                class="inline-flex items-center justify-center rounded-2xl border border-slate-300 px-6 py-4 text-base font-semibold text-slate-700 hover:bg-white">
+                30秒で応募フォームへ
+              </a>
+            </div>
+
+            <div class="mt-8 grid grid-cols-3 gap-3">
+              <div class="rounded-2xl border border-slate-200/70 bg-white/70 p-4 glass">
+                <div class="text-xs text-slate-500">日給目安</div>
+                <div class="mt-1 text-lg font-bold">15,000円〜</div>
+                <div class="mt-1 text-[11px] text-slate-500">※条件により変動</div>
+              </div>
+              <div class="rounded-2xl border border-slate-200/70 bg-white/70 p-4 glass">
+                <div class="text-xs text-slate-500">月収例</div>
+                <div class="mt-1 text-lg font-bold">30万円〜</div>
+                <div class="mt-1 text-[11px] text-slate-500">※稼働により変動</div>
+              </div>
+              <div class="rounded-2xl border border-slate-200/70 bg-white/70 p-4 glass">
+                <div class="text-xs text-slate-500">相談</div>
+                <div class="mt-1 text-lg font-bold">匿名OK</div>
+                <div class="mt-1 text-[11px] text-slate-500">無理な勧誘なし</div>
+              </div>
+            </div>
+
+            <div class="mt-4 text-xs text-slate-500">
+              ※18歳以上（高校生不可）。表現や報酬は個人差・条件により変動します。
+            </div>
           </div>
-          <div class="mt-6 flex items-center gap-6 text-sm text-slate-600">
-            <div><span class="font-bold text-slate-900">150+</span> Active Members</div>
-            <div><span class="font-bold text-slate-900">30+</span> Projects</div>
-            <div><span class="font-bold text-slate-900">12</span> Teams</div>
+
+          <!-- Visual -->
+          <div class="fade-in">
+            <div class="rounded-3xl border border-slate-200/70 bg-white/70 p-5 glass shadow-soft">
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="text-sm font-semibold">安心して始められる環境</div>
+                  <div class="text-xs text-slate-500 mt-1">“夜職感”を抑えた清潔・上品な空間づくり</div>
+                </div>
+                <div class="h-10 w-10 rounded-2xl bg-gradient-to-br from-brand-700 to-brand-400"></div>
+              </div>
+
+              <div class="mt-5 grid grid-cols-2 gap-3">
+                <div class="rounded-2xl bg-slate-50 p-4 border border-slate-200/70">
+                  <div class="text-xs text-slate-500">完全個室</div>
+                  <div class="mt-1 font-semibold">防音・プライバシー配慮</div>
+                </div>
+                <div class="rounded-2xl bg-slate-50 p-4 border border-slate-200/70">
+                  <div class="text-xs text-slate-500">サポート</div>
+                  <div class="mt-1 font-semibold">女性スタッフが丁寧に案内</div>
+                </div>
+                <div class="rounded-2xl bg-slate-50 p-4 border border-slate-200/70">
+                  <div class="text-xs text-slate-500">働き方</div>
+                  <div class="mt-1 font-semibold">短時間からOK</div>
+                </div>
+                <div class="rounded-2xl bg-slate-50 p-4 border border-slate-200/70">
+                  <div class="text-xs text-slate-500">お支払い</div>
+                  <div class="mt-1 font-semibold">日/週払い相談可</div>
+                </div>
+              </div>
+
+              <div class="mt-4 rounded-2xl bg-brand-50 border border-brand-100 p-4">
+                <div class="text-sm font-semibold text-brand-900">体験サポート</div>
+                <div class="mt-1 text-sm text-slate-700">体験サポート 9,000円 + 3時間体験で最大 26,000円（※条件・期間は運用で調整）</div>
+                <div class="mt-2 text-xs text-slate-500">※誤解を招かないよう、条件は面談時に必ずご案内します。</div>
+              </div>
+            </div>
+
+            <div class="mt-4 text-xs text-slate-500">
+              ※イメージはプレースホルダーです（差し替え可能）。
+            </div>
           </div>
         </div>
-        <div class="glass p-6 rounded-2xl shadow-lg">
-          <h3 class="text-xl font-bold">Recruitment Timeline</h3>
-          <ul class="mt-4 space-y-3 text-slate-700">
-            <li class="flex justify-between"><span>Applications Open</span><span class="font-semibold">Aug 10</span></li>
-            <li class="flex justify-between"><span>Info Session</span><span class="font-semibold">Aug 15</span></li>
-            <li class="flex justify-between"><span>Interviews</span><span class="font-semibold">Aug 20–24</span></li>
-            <li class="flex justify-between"><span>Results</span><span class="font-semibold">Aug 28</span></li>
-          </ul>
-          <div class="mt-6">
-            <p class="text-sm text-slate-500">Questions? Reach us at <a href="mailto:recruit@luwel.org" class="text-indigo-600 font-medium">recruit@luwel.org</a></p>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-14">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="grid lg:grid-cols-2 gap-10 items-start">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">チャットレディって、どんなお仕事？</h2>
+            <p class="mt-4 text-slate-600 leading-relaxed">
+              画面越しにお話しするオンライン接客です。直接会わないため、
+              プライバシーに配慮しながら働きやすいのが特長です。
+            </p>
+
+            <div class="mt-6 space-y-3">
+              <div class="rounded-2xl bg-white border border-slate-200/70 p-5 shadow-soft">
+                <div class="font-semibold">お話を楽しむだけ♪</div>
+                <div class="mt-2 text-sm text-slate-600">難しいスキル不要。雑談・趣味トークが中心です。</div>
+              </div>
+              <div class="rounded-2xl bg-white border border-slate-200/70 p-5 shadow-soft">
+                <div class="font-semibold">会わないから安心</div>
+                <div class="mt-2 text-sm text-slate-600">対面接客なし。身元・個人情報の扱いも配慮します。</div>
+              </div>
+              <div class="rounded-2xl bg-white border border-slate-200/70 p-5 shadow-soft">
+                <div class="font-semibold">あなたのペースで</div>
+                <div class="mt-2 text-sm text-slate-600">短時間・週◯回など、ライフスタイルに合わせて調整可能。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-slate-200/70 bg-white p-6 shadow-soft">
+            <h3 class="text-lg font-semibold">よくある不安</h3>
+            <div class="mt-4 space-y-3 text-sm text-slate-700">
+              <div class="flex gap-3">
+                <span class="mt-1 h-2 w-2 rounded-full bg-brand-600"></span>
+                <p>身バレしないか心配…</p>
+              </div>
+              <div class="flex gap-3">
+                <span class="mt-1 h-2 w-2 rounded-full bg-brand-600"></span>
+                <p>未経験でも稼げる？何を話せばいい？</p>
+              </div>
+              <div class="flex gap-3">
+                <span class="mt-1 h-2 w-2 rounded-full bg-brand-600"></span>
+                <p>ノルマや強要があるのでは？</p>
+              </div>
+            </div>
+
+            <div class="mt-6 rounded-2xl bg-slate-50 border border-slate-200/70 p-5">
+              <div class="font-semibold">LUWELなら</div>
+              <ul class="mt-3 space-y-2 text-sm text-slate-700">
+                <li>・身バレ対策を前提に運用設計（断定せず丁寧に案内）</li>
+                <li>・女性スタッフがスタートからフォロー</li>
+                <li>・無理な勧誘・強要なし（納得してから開始）</li>
+              </ul>
+            </div>
+
+            <div class="mt-6 flex gap-3">
+              <a class="flex-1 rounded-2xl bg-brand-700 px-5 py-4 text-center font-semibold text-white shadow-soft hover:bg-brand-800"
+                href="https://lin.ee/zLJ1nvR" target="_blank" rel="noopener">LINEで匿名相談</a>
+              <a class="flex-1 rounded-2xl border border-slate-300 px-5 py-4 text-center font-semibold text-slate-700 hover:bg-white"
+                href="#apply">応募へ</a>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- About -->
-  <section class="py-16 bg-white" id="about">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="text-center">
-        <h2 class="text-3xl font-bold">Why LUWEL?</h2>
-        <p class="mt-3 text-slate-600">We empower members to explore, build, and share technology that matters.</p>
-      </div>
-      <div class="mt-10 grid md:grid-cols-3 gap-6">
-        <div class="p-6 rounded-2xl bg-slate-50 border">
-          <h3 class="font-semibold text-lg">Real Projects</h3>
-          <p class="mt-2 text-slate-600">Work on product-grade solutions with impact across campus and beyond.</p>
+    <!-- Reasons -->
+    <section class="py-14 bg-white">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="text-center">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">LUWELが選ばれる理由</h2>
+          <p class="mt-3 text-slate-600">“安心・清潔・続けやすさ”を大切にしています。</p>
         </div>
-        <div class="p-6 rounded-2xl bg-slate-50 border">
-          <h3 class="font-semibold text-lg">Mentorship</h3>
-          <p class="mt-2 text-slate-600">Learn from senior members through peer reviews and guided growth.</p>
-        </div>
-        <div class="p-6 rounded-2xl bg-slate-50 border">
-          <h3 class="font-semibold text-lg">Community</h3>
-          <p class="mt-2 text-slate-600">Build lasting connections in a supportive, cross-disciplinary environment.</p>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <!-- Roles -->
-  <section class="py-16 bg-slate-50" id="roles">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="text-center">
-        <h2 class="text-3xl font-bold">Open Roles</h2>
-        <p class="mt-3 text-slate-600">Find the team that fits your passion and skills.</p>
+        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="rounded-3xl border border-slate-200/70 bg-slate-50 p-6">
+            <div class="h-10 w-10 rounded-2xl bg-brand-100 flex items-center justify-center text-brand-800 font-bold">1</div>
+            <h3 class="mt-4 font-semibold">完全個室・防音</h3>
+            <p class="mt-2 text-sm text-slate-600">周囲を気にせず集中できる環境。プライバシーに配慮。</p>
+          </div>
+          <div class="rounded-3xl border border-slate-200/70 bg-slate-50 p-6">
+            <div class="h-10 w-10 rounded-2xl bg-brand-100 flex items-center justify-center text-brand-800 font-bold">2</div>
+            <h3 class="mt-4 font-semibold">女性スタッフがサポート</h3>
+            <p class="mt-2 text-sm text-slate-600">話し方・雰囲気づくり・不安の整理まで丁寧に。</p>
+          </div>
+          <div class="rounded-3xl border border-slate-200/70 bg-slate-50 p-6">
+            <div class="h-10 w-10 rounded-2xl bg-brand-100 flex items-center justify-center text-brand-800 font-bold">3</div>
+            <h3 class="mt-4 font-semibold">あなたのペースでOK</h3>
+            <p class="mt-2 text-sm text-slate-600">短時間から調整可能。無理のない稼働を前提に設計。</p>
+          </div>
+          <div class="rounded-3xl border border-slate-200/70 bg-slate-50 p-6">
+            <div class="h-10 w-10 rounded-2xl bg-brand-100 flex items-center justify-center text-brand-800 font-bold">4</div>
+            <h3 class="mt-4 font-semibold">報酬アップの仕組み</h3>
+            <p class="mt-2 text-sm text-slate-600">頑張りが反映されやすい設計（詳細は面談で案内）。</p>
+          </div>
+          <div class="rounded-3xl border border-slate-200/70 bg-slate-50 p-6">
+            <div class="h-10 w-10 rounded-2xl bg-brand-100 flex items-center justify-center text-brand-800 font-bold">5</div>
+            <h3 class="mt-4 font-semibold">衣装・コスメ等の設備</h3>
+            <p class="mt-2 text-sm text-slate-600">衣装、コスメ、美容家電、アメニティ等（店舗により異なる）。</p>
+          </div>
+          <div class="rounded-3xl border border-slate-200/70 bg-slate-50 p-6">
+            <div class="h-10 w-10 rounded-2xl bg-brand-100 flex items-center justify-center text-brand-800 font-bold">6</div>
+            <h3 class="mt-4 font-semibold">無理な勧誘なし</h3>
+            <p class="mt-2 text-sm text-slate-600">納得してから開始。辞める/休むも相談しやすい体制。</p>
+          </div>
+        </div>
       </div>
-      <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-        <div class="p-6 rounded-2xl bg-white border shadow-sm">
-          <h3 class="font-semibold text-lg">Frontend Engineer</h3>
-          <p class="mt-2 text-slate-600">Build delightful UIs with React, Tailwind, and modern web tooling.</p>
-        </div>
-        <div class="p-6 rounded-2xl bg-white border shadow-sm">
-          <h3 class="font-semibold text-lg">Backend Engineer</h3>
-          <p class="mt-2 text-slate-600">Design scalable APIs, databases, and services with reliability in mind.</p>
-        </div>
-        <div class="p-6 rounded-2xl bg-white border shadow-sm">
-          <h3 class="font-semibold text-lg">Product Designer</h3>
-          <p class="mt-2 text-slate-600">Craft user experiences and polished interfaces from concept to delivery.</p>
-        </div>
-        <div class="p-6 rounded-2xl bg-white border shadow-sm">
-          <h3 class="font-semibold text-lg">Data Analyst</h3>
-          <p class="mt-2 text-slate-600">Extract insights through dashboards, analysis, and experiments.</p>
-        </div>
-        <div class="p-6 rounded-2xl bg-white border shadow-sm">
-          <h3 class="font-semibold text-lg">Mobile Developer</h3>
-          <p class="mt-2 text-slate-600">Build smooth mobile experiences with Flutter or React Native.</p>
-        </div>
-        <div class="p-6 rounded-2xl bg-white border shadow-sm">
-          <h3 class="font-semibold text-lg">Operations</h3>
-          <p class="mt-2 text-slate-600">Keep the org running with event planning, partnerships, and logistics.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- Benefits -->
-  <section class="py-16 bg-white" id="benefits">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="text-center">
-        <h2 class="text-3xl font-bold">Member Benefits</h2>
-        <p class="mt-3 text-slate-600">Grow with exclusive opportunities designed for your success.</p>
-      </div>
-      <div class="mt-10 grid md:grid-cols-2 gap-6">
-        <div class="p-6 rounded-2xl bg-slate-50 border">
-          <h3 class="font-semibold text-lg">Workshops & Bootcamps</h3>
-          <p class="mt-2 text-slate-600">Hands-on training across engineering, design, and product.</p>
-        </div>
-        <div class="p-6 rounded-2xl bg-slate-50 border">
-          <h3 class="font-semibold text-lg">Portfolio Projects</h3>
-          <p class="mt-2 text-slate-600">Ship real work with a team and showcase it to recruiters.</p>
-        </div>
-        <div class="p-6 rounded-2xl bg-slate-50 border">
-          <h3 class="font-semibold text-lg">Networking</h3>
-          <p class="mt-2 text-slate-600">Meet alumni and industry leaders through events and panels.</p>
-        </div>
-        <div class="p-6 rounded-2xl bg-slate-50 border">
-          <h3 class="font-semibold text-lg">Leadership Opportunities</h3>
-          <p class="mt-2 text-slate-600">Lead initiatives and shape the future of LUWEL.</p>
-        </div>
-      </div>
-    </div>
-  </section>
+    <!-- Privacy -->
+    <section id="privacy" class="py-14">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="grid lg:grid-cols-2 gap-8 items-start">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">身バレ対策を最優先に</h2>
+            <p class="mt-4 text-slate-600 leading-relaxed">
+              「絶対に身バレしない」といった断定はできませんが、プライバシーに配慮した運用・設定の工夫で、
+              リスクを下げるための案内を徹底しています。
+            </p>
 
-  <!-- FAQ -->
-  <section class="py-16 bg-slate-50" id="faq">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="text-center">
-        <h2 class="text-3xl font-bold">FAQ</h2>
-        <p class="mt-3 text-slate-600">Answers to common questions about recruitment.</p>
-      </div>
-      <div class="mt-10 space-y-4">
-        <details class="bg-white border rounded-xl p-4">
-          <summary class="font-semibold cursor-pointer">Do I need prior experience?</summary>
-          <p class="mt-2 text-slate-600">No. We value curiosity and growth mindset. We provide mentorship and learning resources.</p>
-        </details>
-        <details class="bg-white border rounded-xl p-4">
-          <summary class="font-semibold cursor-pointer">Can I apply to multiple roles?</summary>
-          <p class="mt-2 text-slate-600">Yes. Pick primary and secondary interests in the application.</p>
-        </details>
-        <details class="bg-white border rounded-xl p-4">
-          <summary class="font-semibold cursor-pointer">What is the time commitment?</summary>
-          <p class="mt-2 text-slate-600">Typically 3–5 hours per week, depending on your team and project phase.</p>
-        </details>
-      </div>
-    </div>
-  </section>
+            <div class="mt-6 space-y-3">
+              <div class="rounded-2xl bg-white border border-slate-200/70 p-5 shadow-soft">
+                <div class="font-semibold">表示名・露出範囲の調整</div>
+                <div class="mt-2 text-sm text-slate-600">プロフィールや表示範囲など、運用面での工夫をサポートします。</div>
+              </div>
+              <div class="rounded-2xl bg-white border border-slate-200/70 p-5 shadow-soft">
+                <div class="font-semibold">写り方・雰囲気の調整</div>
+                <div class="mt-2 text-sm text-slate-600">画角・明るさ・雰囲気づくりを一緒に整えます（無理のない範囲で）。</div>
+              </div>
+              <div class="rounded-2xl bg-white border border-slate-200/70 p-5 shadow-soft">
+                <div class="font-semibold">相談しやすい体制</div>
+                <div class="mt-2 text-sm text-slate-600">不安がある時はいつでも相談。運用の見直しも一緒に行います。</div>
+              </div>
+            </div>
 
-  <!-- Call to Action -->
-  <section class="py-16 bg-indigo-600" id="apply">
-    <div class="max-w-4xl mx-auto px-6 text-center text-white">
-      <h2 class="text-3xl font-bold">Ready to join LUWEL?</h2>
-      <p class="mt-3 text-indigo-100">Submit your application and start building with us.</p>
-      <form class="mt-6 grid md:grid-cols-3 gap-3">
-        <input type="text" placeholder="Full Name" class="px-4 py-3 rounded-lg text-slate-900" />
-        <input type="email" placeholder="Email Address" class="px-4 py-3 rounded-lg text-slate-900" />
-        <button type="submit" class="px-4 py-3 rounded-lg bg-white text-indigo-700 font-semibold hover:bg-indigo-50">Apply Now</button>
-      </form>
-      <p class="mt-4 text-sm text-indigo-100">By submitting, you agree to be contacted by LUWEL.</p>
-    </div>
-  </section>
+            <div class="mt-6 flex gap-3">
+              <a href="https://lin.ee/zLJ1nvR" target="_blank" rel="noopener"
+                class="flex-1 rounded-2xl bg-brand-700 px-6 py-4 text-center font-semibold text-white shadow-soft hover:bg-brand-800">
+                身バレ不安を相談（匿名OK）
+              </a>
+              <a href="#apply"
+                class="flex-1 rounded-2xl border border-slate-300 px-6 py-4 text-center font-semibold text-slate-700 hover:bg-white">
+                応募へ
+              </a>
+            </div>
+          </div>
 
-  <!-- Footer -->
-  <footer class="py-10 bg-slate-900 text-slate-300">
-    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4">
-      <p>© 2024 LUWEL. All rights reserved.</p>
-      <div class="flex gap-4 text-sm">
-        <a href="#about" class="hover:text-white">About</a>
-        <a href="#roles" class="hover:text-white">Roles</a>
-        <a href="#apply" class="hover:text-white">Apply</a>
+          <div class="rounded-3xl bg-white border border-slate-200/70 p-6 shadow-soft">
+            <h3 class="text-lg font-semibold">安心のための約束</h3>
+            <ul class="mt-4 space-y-3 text-sm text-slate-700">
+              <li class="flex gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-brand-600"></span>無理に始めさせません（納得してから）</li>
+              <li class="flex gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-brand-600"></span>相談しやすい女性スタッフ体制</li>
+              <li class="flex gap-3"><span class="mt-1 h-2 w-2 rounded-full bg-brand-600"></span>不安点は事前にすべて確認してから開始</li>
+            </ul>
+            <div class="mt-6 rounded-2xl bg-slate-50 border border-slate-200/70 p-5">
+              <div class="text-sm font-semibold">まずは不安だけでもOK</div>
+              <div class="mt-1 text-sm text-slate-600">「何から聞けばいいか分からない」でも大丈夫。こちらから整理して案内します。</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Earn -->
+    <section id="earn" class="py-14 bg-white">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="text-center">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">報酬・収入イメージ</h2>
+          <p class="mt-3 text-slate-600">稼働時間や内容により変動します（目安）。</p>
+        </div>
+
+        <div class="mt-10 grid lg:grid-cols-3 gap-5">
+          <div class="rounded-3xl border border-slate-200/70 bg-slate-50 p-6">
+            <div class="text-sm font-semibold text-slate-700">ゆるく</div>
+            <div class="mt-2 text-3xl font-extrabold tracking-tight">月 6万</div>
+            <ul class="mt-4 space-y-2 text-sm text-slate-600">
+              <li>・週1〜2 / 短時間</li>
+              <li>・スキマ時間中心</li>
+              <li>・無理なく継続</li>
+            </ul>
+          </div>
+          <div class="rounded-3xl border border-brand-200 bg-brand-50 p-6 shadow-soft">
+            <div class="text-sm font-semibold text-brand-900">ふつう</div>
+            <div class="mt-2 text-3xl font-extrabold tracking-tight text-brand-900">月 30万</div>
+            <ul class="mt-4 space-y-2 text-sm text-slate-700">
+              <li>・週3 / ほどよく</li>
+              <li>・慣れてきたら効率UP</li>
+              <li>・相談しながら最適化</li>
+            </ul>
+          </div>
+          <div class="rounded-3xl border border-slate-200/70 bg-slate-50 p-6">
+            <div class="text-sm font-semibold text-slate-700">がっつり</div>
+            <div class="mt-2 text-3xl font-extrabold tracking-tight">月 80万</div>
+            <ul class="mt-4 space-y-2 text-sm text-slate-600">
+              <li>・週5 / しっかり</li>
+              <li>・目標設定→改善</li>
+              <li>・高収入を狙う</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="mt-8 grid md:grid-cols-2 gap-5">
+          <div class="rounded-3xl border border-slate-200/70 bg-white p-6 shadow-soft">
+            <h3 class="text-lg font-semibold">チャットの形式</h3>
+            <div class="mt-4 space-y-3 text-sm text-slate-700">
+              <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-4">
+                <div class="font-semibold">2ショット</div>
+                <div class="mt-1 text-slate-600">1対1でゆっくり会話。慣れていない方にも。</div>
+              </div>
+              <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-4">
+                <div class="font-semibold">双方向</div>
+                <div class="mt-1 text-slate-600">反応が伝わりやすく、会話が弾みやすい。</div>
+              </div>
+              <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-4">
+                <div class="font-semibold">パーティ</div>
+                <div class="mt-1 text-slate-600">複数人と会話。雰囲気づくりが得意な方に。</div>
+                <div class="mt-3">
+                  <a class="inline-flex items-center justify-center rounded-xl bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800"
+                    href="#apply">パーティ向きか相談する</a>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-slate-200/70 bg-white p-6 shadow-soft">
+            <h3 class="text-lg font-semibold">お支払い・キャンペーン</h3>
+            <div class="mt-4 space-y-3 text-sm text-slate-700">
+              <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-4">
+                <div class="font-semibold">日払い / 週払い相談可</div>
+                <div class="mt-1 text-slate-600">詳細条件は面談でご案内します。</div>
+              </div>
+              <div class="rounded-2xl bg-brand-50 border border-brand-100 p-4">
+                <div class="font-semibold text-brand-900">体験サポート</div>
+                <div class="mt-1 text-slate-700">体験サポート 9,000円 + 3時間体験で最大 26,000円（※条件・期間は運用で調整）</div>
+                <div class="mt-2 text-xs text-slate-500">※誤解を避けるため、適用条件は事前に明確にご説明します。</div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex gap-3">
+              <a href="https://lin.ee/zLJ1nvR" target="_blank" rel="noopener"
+                class="flex-1 rounded-2xl bg-brand-700 px-6 py-4 text-center font-semibold text-white shadow-soft hover:bg-brand-800">
+                LINEで条件を聞く
+              </a>
+              <a href="tel:07024358697"
+                class="flex-1 rounded-2xl border border-slate-300 px-6 py-4 text-center font-semibold text-slate-700 hover:bg-white">
+                電話する
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-4 text-xs text-slate-500 text-center">
+          ※報酬は通話時間や内容等に応じて発生します。個人差・条件により変動します。
+        </div>
+      </div>
+    </section>
+
+    <!-- Environment -->
+    <section class="py-14">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="text-center">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">環境・設備</h2>
+          <p class="mt-3 text-slate-600">安心して働ける設備を整えています（店舗により異なる）。</p>
+        </div>
+
+        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div class="rounded-3xl bg-white border border-slate-200/70 p-6 shadow-soft">
+            <div class="font-semibold">完全個室 / 防音</div>
+            <div class="mt-2 text-sm text-slate-600">集中して会話できる環境。</div>
+          </div>
+          <div class="rounded-3xl bg-white border border-slate-200/70 p-6 shadow-soft">
+            <div class="font-semibold">衣装無料（店舗により）</div>
+            <div class="mt-2 text-sm text-slate-600">雰囲気づくりをサポート。</div>
+          </div>
+          <div class="rounded-3xl bg-white border border-slate-200/70 p-6 shadow-soft">
+            <div class="font-semibold">コスメ / 美容家電</div>
+            <div class="mt-2 text-sm text-slate-600">メイクや見せ方の相談も。</div>
+          </div>
+          <div class="rounded-3xl bg-white border border-slate-200/70 p-6 shadow-soft">
+            <div class="font-semibold">フリードリンク / おやつ</div>
+            <div class="mt-2 text-sm text-slate-600">長時間でも無理なく。</div>
+          </div>
+          <div class="rounded-3xl bg-white border border-slate-200/70 p-6 shadow-soft">
+            <div class="font-semibold">シャワー / アメニティ</div>
+            <div class="mt-2 text-sm text-slate-600">清潔感を大切に。</div>
+          </div>
+          <div class="rounded-3xl bg-white border border-slate-200/70 p-6 shadow-soft">
+            <div class="font-semibold">住み込み等（要相談）</div>
+            <div class="mt-2 text-sm text-slate-600">事情に合わせて案内します。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Support -->
+    <section class="py-14 bg-white">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="grid lg:grid-cols-2 gap-8 items-start">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">サポート体制</h2>
+            <p class="mt-4 text-slate-600 leading-relaxed">
+              24時間365日（※体制により変動の場合は運用で調整）、
+              女性スタッフが不安や疑問をサポートします。
+            </p>
+
+            <div class="mt-6 space-y-3">
+              <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-5">
+                <div class="font-semibold">スタート前</div>
+                <div class="mt-1 text-sm text-slate-600">登録・準備・不安の整理を一緒に。</div>
+              </div>
+              <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-5">
+                <div class="font-semibold">最初の1週間</div>
+                <div class="mt-1 text-sm text-slate-600">話し方・雰囲気づくり・改善のポイントを共有。</div>
+              </div>
+              <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-5">
+                <div class="font-semibold">継続サポート</div>
+                <div class="mt-1 text-sm text-slate-600">目標に合わせて稼働設計・相談の継続。</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl border border-slate-200/70 bg-white p-6 shadow-soft">
+            <h3 class="text-lg font-semibold">働く女性の声（枠）</h3>
+            <p class="mt-2 text-sm text-slate-600">文章は後で差し替え可能。年代のカードを用意しています。</p>
+
+            <div class="mt-5 grid sm:grid-cols-2 gap-4">
+              <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-5">
+                <div class="text-xs text-slate-500">20代</div>
+                <div class="mt-2 font-semibold">「未経験でも丁寧で安心」</div>
+                <div class="mt-2 text-sm text-slate-600">（ここにコメントを差し替え）</div>
+              </div>
+              <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-5">
+                <div class="text-xs text-slate-500">30代</div>
+                <div class="mt-2 font-semibold">「自分のペースで続けやすい」</div>
+                <div class="mt-2 text-sm text-slate-600">（ここにコメントを差し替え）</div>
+              </div>
+              <div class="rounded-2xl bg-slate-50 border border-slate-200/70 p-5">
+                <div class="text-xs text-slate-500">40代</div>
+                <div class="mt-2 font-semibold">「相談しやすい雰囲気」</div>
+                <div class="mt-2 text-sm text-slate-600">（ここにコメントを差し替え）</div>
+              </div>
+              <div class="rounded-2xl bg-brand-50 border border-brand-100 p-5">
+                <div class="text-xs text-slate-600">最高月収（例）</div>
+                <div class="mt-2 text-2xl font-extrabold text-brand-900">◯◯万円</div>
+                <div class="mt-2 text-xs text-slate-500">※編集可能（誇大表現に注意）</div>
+              </div>
+            </div>
+
+            <div class="mt-6 flex gap-3">
+              <a class="flex-1 rounded-2xl bg-brand-700 px-6 py-4 text-center font-semibold text-white shadow-soft hover:bg-brand-800"
+                 href="https://lin.ee/zLJ1nvR" target="_blank" rel="noopener">LINEで相談</a>
+              <a class="flex-1 rounded-2xl border border-slate-300 px-6 py-4 text-center font-semibold text-slate-700 hover:bg-white"
+                 href="#apply">応募へ</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flow -->
+    <section class="py-14">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="text-center">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">応募の流れ（簡単4ステップ）</h2>
+          <p class="mt-3 text-slate-600">まずはLINEで相談から。無理に進めることはありません。</p>
+        </div>
+
+        <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-3xl bg-white border border-slate-200/70 p-6 shadow-soft">
+            <div class="text-xs text-slate-500">STEP 01</div>
+            <div class="mt-2 font-semibold">LINEで応募/相談</div>
+            <div class="mt-2 text-sm text-slate-600">匿名でOK。質問だけでも大丈夫。</div>
+          </div>
+          <div class="rounded-3xl bg-white border border-slate-200/70 p-6 shadow-soft">
+            <div class="text-xs text-slate-500">STEP 02</div>
+            <div class="mt-2 font-semibold">面接・登録</div>
+            <div class="mt-2 text-sm text-slate-600">女性スタッフが丁寧にご案内。</div>
+          </div>
+          <div class="rounded-3xl bg-white border border-slate-200/70 p-6 shadow-soft">
+            <div class="text-xs text-slate-500">STEP 03</div>
+            <div class="mt-2 font-semibold">体験・サポート</div>
+            <div class="mt-2 text-sm text-slate-600">不安を解消してからスタート。</div>
+          </div>
+          <div class="rounded-3xl bg-white border border-slate-200/70 p-6 shadow-soft">
+            <div class="text-xs text-slate-500">STEP 04</div>
+            <div class="mt-2 font-semibold">お仕事開始・お支払い</div>
+            <div class="mt-2 text-sm text-slate-600">条件に応じて日/週払いも相談可。</div>
+          </div>
+        </div>
+
+        <div class="mt-8 text-center">
+          <a href="https://lin.ee/zLJ1nvR" target="_blank" rel="noopener"
+             class="inline-flex items-center justify-center rounded-2xl bg-brand-700 px-7 py-4 text-base font-semibold text-white shadow-soft hover:bg-brand-800">
+            今すぐLINEで応募する
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Areas -->
+    <section class="py-14 bg-white" id="areas">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="text-center">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">対応エリア</h2>
+          <p class="mt-3 text-slate-600">エリアは追加・非表示が簡単にできる設計です（下の配列を編集）。</p>
+        </div>
+
+        <div class="mt-10">
+          <div id="areaGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+          <div class="mt-4 text-xs text-slate-500">
+            ※リンク先URLはダミーです。実運用のページに差し替えてください。
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-14" id="faq">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="text-center">
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">よくあるご質問（Q&A）</h2>
+          <p class="mt-3 text-slate-600">不安は事前に解消してから。気軽にご相談ください。</p>
+        </div>
+
+        <div class="mt-10 space-y-3" id="faqList"></div>
+
+        <div class="mt-6 text-center">
+          <a href="https://lin.ee/zLJ1nvR" target="_blank" rel="noopener"
+             class="inline-flex items-center justify-center rounded-2xl border border-slate-300 px-7 py-4 text-base font-semibold text-slate-700 hover:bg-white">
+            Q&A以外もLINEで聞く
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blog -->
+    <section class="py-14 bg-white" id="blog">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="flex items-end justify-between gap-4 flex-wrap">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">STAFF BLOG</h2>
+            <p class="mt-2 text-slate-600">雰囲気が分かる記事を掲載（リンクは後で差し替え）。</p>
+          </div>
+          <a href="#" class="text-sm font-semibold text-brand-800 hover:text-brand-900">もっと見る →</a>
+        </div>
+
+        <div class="mt-8 grid md:grid-cols-3 gap-4">
+          <article class="rounded-3xl border border-slate-200/70 bg-slate-50 p-6">
+            <div class="text-xs text-slate-500">2026.02.08</div>
+            <h3 class="mt-2 font-semibold">未経験から始める時のコツ</h3>
+            <p class="mt-2 text-sm text-slate-600">最初の不安を減らすポイントをまとめました。</p>
+          </article>
+          <article class="rounded-3xl border border-slate-200/70 bg-slate-50 p-6">
+            <div class="text-xs text-slate-500">2026.02.08</div>
+            <h3 class="mt-2 font-semibold">身バレ不安の整理の仕方</h3>
+            <p class="mt-2 text-sm text-slate-600">よくある不安と、対策の考え方。</p>
+          </article>
+          <article class="rounded-3xl border border-slate-200/70 bg-slate-50 p-6">
+            <div class="text-xs text-slate-500">2026.02.08</div>
+            <h3 class="mt-2 font-semibold">働き方の例（週◯回）</h3>
+            <p class="mt-2 text-sm text-slate-600">生活に合わせた続け方のイメージ。</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Apply -->
+    <section class="py-14" id="apply">
+      <div class="mx-auto max-w-6xl px-4">
+        <div class="grid lg:grid-cols-2 gap-8 items-start">
+          <div>
+            <h2 class="text-2xl sm:text-3xl font-bold tracking-tight">応募・相談フォーム（30秒）</h2>
+            <p class="mt-4 text-slate-600 leading-relaxed">
+              名前は任意でOK。まずは状況を教えてください。内容を確認して折り返しご案内します。
+              <span class="text-slate-500">（送信はデモです）</span>
+            </p>
+
+            <div class="mt-6 rounded-3xl bg-white border border-slate-200/70 p-6 shadow-soft">
+              <div class="text-sm font-semibold">電話でも受付</div>
+              <div class="mt-2 text-slate-700">
+                <a class="font-semibold text-brand-800 hover:text-brand-900" href="tel:07024358697">070-2435-8697</a>
+                <span class="text-sm text-slate-500">（受付：9:00〜23:00／年中無休）</span>
+              </div>
+              <div class="mt-4 flex gap-3">
+                <a class="flex-1 rounded-2xl bg-brand-700 px-5 py-4 text-center font-semibold text-white shadow-soft hover:bg-brand-800"
+                   href="https://lin.ee/zLJ1nvR" target="_blank" rel="noopener">LINEで相談</a>
+                <a class="flex-1 rounded-2xl border border-slate-300 px-5 py-4 text-center font-semibold text-slate-700 hover:bg-white"
+                   href="tel:07024358697">電話する</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-3xl bg-white border border-slate-200/70 p-6 shadow-soft">
+            <form id="applyForm" class="space-y-4">
+              <div>
+                <label class="text-sm font-semibold">お名前（任意）</label>
+                <input class="mt-2 w-full rounded-2xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-200"
+                       name="name" placeholder="例：ゆい" />
+              </div>
+
+              <div>
+                <label class="text-sm font-semibold">年齢帯</label>
+                <select class="mt-2 w-full rounded-2xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-200"
+                        name="age" required>
+                  <option value="">選択してください</option>
+                  <option>18〜19</option>
+                  <option>20代</option>
+                  <option>30代</option>
+                  <option>40代</option>
+                  <option>50代以上</option>
+                </select>
+                <p class="mt-2 text-xs text-slate-500">※18歳以上（高校生不可）</p>
+              </div>
+
+              <div>
+                <label class="text-sm font-semibold">希望の働き方</label>
+                <select class="mt-2 w-full rounded-2xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-200"
+                        name="style" required>
+                  <option value="">選択してください</option>
+                  <option>通勤（店舗）</option>
+                  <option>在宅（相談したい）</option>
+                  <option>どちらでも</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="text-sm font-semibold">連絡方法</label>
+                <select class="mt-2 w-full rounded-2xl border border-slate-300 px-4 py-3 focus:outline-none focus:ring-2 focus:ring-brand-200"
+                        name="contact" required>
+                  <option value="">選択してください</option>
+                  <option>LINE</option>
+                  <option>電話</option>
+                  <option>メール</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="text-sm font-semibold">自由記述（任意）</label>
+                <textarea class="mt-2 w-full rounded-2xl border border-slate-300 px-4 py-3 h-28 focus:outline-none focus:ring-2 focus:ring-brand-200"
+                          name="note" placeholder="例：身バレが不安です／週2で働きたい／まず質問したい など"></textarea>
+              </div>
+
+              <button type="submit"
+                      class="w-full rounded-2xl bg-brand-700 px-6 py-4 font-semibold text-white shadow-soft hover:bg-brand-800">
+                この内容で送信（デモ）
+              </button>
+
+              <p class="text-xs text-slate-500 leading-relaxed">
+                ※送信はデモです。実運用ではフォーム送信先（GAS/HubSpot/フォームサービス等）に接続してください。
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200/70 bg-white pb-24 sm:pb-6">
+      <div class="mx-auto max-w-6xl px-4 py-10">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+          <div>
+            <div class="font-semibold">LUWEL（ルーウェル）</div>
+            <div class="mt-2 text-sm text-slate-600">安心・清潔・続けやすさを大切にしたチャットレディ募集。</div>
+          </div>
+          <div class="text-sm text-slate-600 space-y-2">
+            <div>電話：<a class="font-semibold text-brand-800 hover:text-brand-900" href="tel:07024358697">070-2435-8697</a></div>
+            <div>受付：9:00〜23:00（年中無休）</div>
+          </div>
+        </div>
+
+        <div class="mt-8 text-xs text-slate-500 leading-relaxed">
+          <div>※18歳以上（高校生不可）。</div>
+          <div>※報酬・キャンペーン等は条件・個人差により変動します。誤解を招く表現は避け、条件は面談時に明確にご案内します。</div>
+          <div class="mt-3">© <span id="year"></span> LUWEL. All rights reserved.</div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Mobile bottom CTA -->
+    <div class="fixed bottom-0 left-0 right-0 z-50 border-t border-slate-200/70 bg-white/90 backdrop-blur md:hidden">
+      <div class="mx-auto max-w-6xl px-3 py-3 grid grid-cols-3 gap-2">
+        <a href="https://lin.ee/zLJ1nvR" target="_blank" rel="noopener"
+           class="rounded-xl bg-brand-700 py-3 text-center text-sm font-semibold text-white">LINE</a>
+        <a href="tel:07024358697"
+           class="rounded-xl border border-slate-300 py-3 text-center text-sm font-semibold text-slate-700">電話</a>
+        <a href="#apply"
+           class="rounded-xl border border-slate-300 py-3 text-center text-sm font-semibold text-slate-700">WEB相談</a>
       </div>
     </div>
-  </footer>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] hidden">
+      <div class="rounded-2xl bg-slate-900 text-white px-5 py-3 shadow-soft text-sm">
+        <span id="toastText">送信しました（デモ）</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    // Editable data
+    const AREA_LIST = [
+      { name: "東京", desc: "新宿・渋谷・池袋など", url: "#", enabled: true },
+      { name: "神奈川", desc: "横浜・川崎など", url: "#", enabled: true },
+      { name: "埼玉", desc: "大宮など", url: "#", enabled: true },
+      { name: "千葉", desc: "千葉・船橋など", url: "#", enabled: true },
+      { name: "大阪", desc: "梅田・難波など", url: "#", enabled: false },
+      { name: "福岡", desc: "博多など", url: "#", enabled: false },
+    ];
+
+    const FAQ = [
+      { q: "身バレが心配です。", a: "断定はできませんが、プライバシー配慮を前提に運用・設定の工夫を一緒に整理します。心配点を先に共有してください。" },
+      { q: "未経験でも大丈夫ですか？", a: "大丈夫です。話し方や雰囲気づくりを一緒に整えます。最初は短時間からでもOKです。" },
+      { q: "ノルマはありますか？", a: "無理なノルマや強要はしません。目標は相談しながら決めます。" },
+      { q: "顔出しは必須ですか？", a: "相談しながら決められます。無理のない範囲で方針を一緒に整理します。" },
+      { q: "年齢が不安です。", a: "年代に合わせた進め方をご提案します。まずは状況を教えてください。" },
+      { q: "支払いはいつですか？", a: "日払い/週払いなどは条件により異なります。面談で詳細をご案内します。" },
+      { q: "在宅はできますか？", a: "希望に応じて相談可能です。環境や条件を確認してご案内します。" },
+      { q: "確定申告や税金が不安です。", a: "一般的な考え方は案内できますが、個別状況は専門家相談も含めてご案内します。" },
+      { q: "辞めたくなったらどうなりますか？", a: "状況に合わせて相談できます。無理に継続させることはありません。" },
+      { q: "相談だけでも大丈夫？", a: "もちろん大丈夫です。匿名で質問だけでもOKです。" },
+    ];
+
+    // Render areas
+    const areaGrid = document.getElementById("areaGrid");
+    AREA_LIST.filter(a => a.enabled).forEach(a => {
+      const el = document.createElement("a");
+      el.href = a.url;
+      el.className = "rounded-3xl border border-slate-200/70 bg-slate-50 p-6 hover:bg-white hover:shadow-soft transition";
+      el.innerHTML = `
+        <div class="text-sm font-semibold">${a.name}</div>
+        <div class="mt-2 text-sm text-slate-600">${a.desc}</div>
+        <div class="mt-4 text-xs font-semibold text-brand-800">エリアページへ →</div>
+      `;
+      areaGrid.appendChild(el);
+    });
+
+    // Render FAQ
+    const faqList = document.getElementById("faqList");
+    FAQ.forEach((item, idx) => {
+      const wrap = document.createElement("div");
+      wrap.className = "rounded-3xl border border-slate-200/70 bg-white shadow-soft overflow-hidden";
+      wrap.innerHTML = `
+        <button class="w-full text-left px-6 py-5 flex items-center justify-between gap-4" aria-expanded="false" aria-controls="faq-${idx}">
+          <span class="font-semibold">${item.q}</span>
+          <span class="shrink-0 h-8 w-8 rounded-xl bg-slate-100 flex items-center justify-center text-slate-700">＋</span>
+        </button>
+        <div id="faq-${idx}" class="px-6 pb-6 text-sm text-slate-600 hidden">
+          ${item.a}
+        </div>
+      `;
+      const btn = wrap.querySelector("button");
+      const panel = wrap.querySelector(`#faq-${idx}`);
+      btn.addEventListener("click", () => {
+        const expanded = btn.getAttribute("aria-expanded") === "true";
+        btn.setAttribute("aria-expanded", String(!expanded));
+        panel.classList.toggle("hidden");
+        btn.querySelector("span:last-child").textContent = expanded ? "＋" : "−";
+      });
+      faqList.appendChild(wrap);
+    });
+
+    // Smooth scroll for hash links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener("click", (e) => {
+        const id = a.getAttribute("href");
+        if (!id || id === "#") return;
+        const el = document.querySelector(id);
+        if (!el) return;
+        e.preventDefault();
+        el.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+    });
+
+    // Demo form submit toast
+    const toast = document.getElementById("toast");
+    const toastText = document.getElementById("toastText");
+    function showToast(msg) {
+      toastText.textContent = msg;
+      toast.classList.remove("hidden");
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => toast.classList.add("hidden"), 2200);
+    }
+
+    document.getElementById("applyForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      showToast("送信しました（デモ）");
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
+
